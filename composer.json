@@ -19,7 +19,7 @@
     "drupal/coder": "9.0.1",
     "ekino/phpstan-banned-code": "3.2.0",
     "ergebnis/composer-normalize": "2.59.0",
-    "friendsoftwig/twigcs": "6.6.1",
+    "friendsoftwig/twigcs": "6.7.0",
     "johnatas-x/grumphp-phpa": "2.27.1",
     "johnatas-x/grumphp-phpdd": "2.27.1",
     "johnatas-x/phpcpd": "6.0.5",
