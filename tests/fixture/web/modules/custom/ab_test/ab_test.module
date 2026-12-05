@@ -1,0 +1,19 @@
+<?php
+
+/**
+ * @file
+ * Primary module hooks for AB Test module.
+ */
+
+declare(strict_types=1);
+
+/**
+ * Implements hook_theme().
+ */
+function ab_test_theme(): array {
+  return [
+    'ab_test_hello' => [
+      'variables' => ['name' => NULL],
+    ],
+  ];
+}

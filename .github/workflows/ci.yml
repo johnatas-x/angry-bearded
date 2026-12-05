@@ -1,0 +1,84 @@
+name: CI
+
+on:
+  push:
+    branches: [ main, 3.x ]
+  pull_request:
+  schedule:
+    # Weekly, to catch upstream breakages (dev/alpha dependencies, new Drupal releases).
+    - cron: '0 5 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Validate composer.json
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: bcmath
+          tools: composer
+          coverage: none
+
+      - name: Validate composer.json
+        run: composer validate --with-dependencies --no-check-all --no-check-publish
+
+      - name: Install dependencies
+        run: composer install --no-progress --no-interaction
+
+      - name: Check composer.json is normalized
+        run: composer normalize --dry-run
+
+  integration:
+    name: Drupal ${{ matrix.drupal }} / PHP ${{ matrix.php }}
+    needs: validate
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { php: '8.4', drupal: '~11.3.0' }
+          - { php: '8.5', drupal: '^11.4' }
+    env:
+      DRUSH: '^13'
+      # Must match the README installation instructions.
+      EXTRA_REQS: 'phpcompatibility/php-compatibility:dev-develop'
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: bcmath, gd, intl, zip
+          ini-values: memory_limit=-1
+          tools: composer
+          coverage: none
+
+      - uses: actions/cache@v6
+        with:
+          path: ~/.cache/composer
+          key: composer-${{ matrix.php }}-${{ matrix.drupal }}-${{ hashFiles('composer.json') }}
+          restore-keys: composer-${{ matrix.php }}-${{ matrix.drupal }}-
+
+      - name: Integration test
+        run: tests/integration.sh '${{ matrix.drupal }}' '${{ runner.temp }}'
+
+  # Single stable check to require in branch protection (used by Renovate automerge).
+  ci-passed:
+    name: CI passed
+    if: always()
+    needs: [ validate, integration ]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check jobs result
+        run: '[ "${{ contains(needs.*.result, ''failure'') || contains(needs.*.result, ''cancelled'') || contains(needs.*.result, ''skipped'') }}" = "false" ]'

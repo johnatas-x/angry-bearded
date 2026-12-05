@@ -1,12 +1,22 @@
-# This configuration is very soft and reports only Drupal & Symfony deprecated.
+# This configuration is very soft and reports only Drupal & Symfony deprecations.
 
 parameters:
   customRulesetUsed: true
   reportUnmatchedIgnoredErrors: false
   paths:
     - web/modules/custom
-    # Add web/profiles/custom if your project has custom profiles.
     - web/themes/custom
+    # Add web/profiles/custom if your project has custom profiles.
+  # Disable the other rulesets loaded by phpstan/extension-installer.
+  strictRules:
+    allRules: false
+  shipmonkDeadCode:
+    detect:
+      deadMethods: false
+      deadConstants: false
+      deadEnumCases: false
+  banned_code:
+    nodes!: [ ]
   ignoreErrors:
     -
       messages:

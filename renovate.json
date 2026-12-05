@@ -2,14 +2,15 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
     "config:recommended",
-    ":assignee(arg0)",
-    ":reviewer(arg0)"
+    ":assignee(johnatas-x)",
+    ":reviewer(johnatas-x)"
   ],
-  "assignees": ["johnatas-x"],
+  "baseBranchPatterns": ["main", "3.x"],
   "prHourlyLimit": 3,
-  "ignoreDeps": [
-    "drupal/coder"
-  ],
+  "minimumReleaseAge": "2 days",
+  "automerge": true,
+  "automergeType": "pr",
+  "platformAutomerge": true,
   "packageRules": [
     {
       "groupName": "GrumPHP",
@@ -26,6 +27,28 @@
         "phpstan/**",
         "shipmonk/dead-code-detector"
       ]
+    },
+    {
+      "groupName": "GitHub Actions",
+      "matchManagers": ["github-actions"]
+    },
+    {
+      "description": "Maintenance branch: no major updates.",
+      "matchBaseBranches": ["3.x"],
+      "matchUpdateTypes": ["major"],
+      "enabled": false
+    },
+    {
+      "description": "3.x targets Drupal 11 (Symfony 7): 4.21+ requires Symfony 8.",
+      "matchBaseBranches": ["3.x"],
+      "matchPackageNames": ["maglnet/composer-require-checker"],
+      "allowedVersions": "<4.21.0"
+    },
+    {
+      "description": "3.x: consumers alias drupal/coder (README PHPUnit section), any bump breaks their alias.",
+      "matchBaseBranches": ["3.x"],
+      "matchPackageNames": ["drupal/coder"],
+      "enabled": false
     }
   ]
 }

@@ -12,7 +12,7 @@ grumphp:
   stop_on_failure: false
   ignore_unstaged_changes: false
   hide_circumvention_tip: true
-  process_timeout: 60
+  process_timeout: 300
   additional_info: null
   ascii:
     failed: vendor/johnatas-x/angry-bearded/resources/grumpy.txt
@@ -266,7 +266,7 @@ grumphp:
         - web/modules/custom
         - web/profiles/custom
         - web/themes/custom
-      target: '8.1' # Actually not compatible 8.2 and 8.3.
+      target: '8.1' # Highest target supported by phpdd; PHPCompatibility covers newer versions.
       after: ~
       exclude: []
       max_size: ~

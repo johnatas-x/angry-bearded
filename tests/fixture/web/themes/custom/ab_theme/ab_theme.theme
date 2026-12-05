@@ -1,0 +1,15 @@
+<?php
+
+/**
+ * @file
+ * Functions to support theming in the AB Theme theme.
+ */
+
+declare(strict_types=1);
+
+/**
+ * Implements hook_preprocess_HOOK() for html.html.twig.
+ */
+function ab_theme_preprocess_html(array &$variables): void {
+  $variables['attributes']['class'][] = 'ab-theme';
+}

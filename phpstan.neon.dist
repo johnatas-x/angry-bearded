@@ -10,8 +10,8 @@ parameters:
     - vendor/drush/drush
   paths:
     - web/modules/custom
-    # Add web/profiles/custom if your project has custom profiles.
     - web/themes/custom
+    # Add web/profiles/custom if your project has custom profiles.
   shipmonkDeadCode:
     detect:
       deadMethods: true

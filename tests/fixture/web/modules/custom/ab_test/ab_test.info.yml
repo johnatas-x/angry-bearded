@@ -1,0 +1,5 @@
+name: 'AB Test'
+type: module
+description: 'Fixture module for angry-bearded tests.'
+package: Custom
+core_version_requirement: ^10 || ^11 || ^12

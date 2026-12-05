@@ -1,0 +1,14 @@
+ab_test.hello:
+  path: '/ab-test/hello'
+  defaults:
+    _controller: '\Drupal\ab_test\Controller\HelloController::content'
+    _title: 'Hello'
+  requirements:
+    _permission: 'access content'
+ab_test.settings:
+  path: '/admin/config/ab-test'
+  defaults:
+    _form: '\Drupal\ab_test\Form\SettingsForm'
+    _title: 'Settings'
+  requirements:
+    _permission: 'administer site configuration'
