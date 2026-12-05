@@ -1,6 +1,6 @@
 {
   "name": "johnatas-x/angry-bearded",
-  "description": "Pre-configured GrumPHP code quality toolkit for Drupal 10 and 11 projects.",
+  "description": "Pre-configured GrumPHP code quality toolkit for Drupal 10 projects (PHP 8.1+).",
   "type": "library",
   "keywords": [
     "drupal",
@@ -23,21 +23,20 @@
     "source": "https://github.com/johnatas-x/angry-bearded"
   },
   "require": {
-    "php": ">=8.3",
-    "carthage-software/mago": "1.64.0",
+    "php": ">=8.1",
     "drupal/coder": "8.3.31",
-    "ekino/phpstan-banned-code": "3.2.0",
+    "ekino/phpstan-banned-code": "3.0.0",
     "ergebnis/composer-normalize": "2.59.0",
     "friendsoftwig/twigcs": "6.7.0",
-    "johnatas-x/grumphp-phpa": "2.27.1",
-    "johnatas-x/grumphp-phpdd": "2.27.1",
+    "johnatas-x/grumphp-phpa": "2.16.0",
+    "johnatas-x/grumphp-phpdd": "2.16.0",
     "johnatas-x/phpcpd": "6.0.5",
-    "maglnet/composer-require-checker": "4.17.0",
+    "maglnet/composer-require-checker": "4.7.1",
     "mglaman/phpstan-drupal": "2.5.0",
     "php-parallel-lint/php-parallel-lint": "1.4.0",
     "phpcompatibility/php-compatibility": "10.0.0-alpha2",
-    "phpmd/phpmd": "3.0.0",
-    "phpro/grumphp": "2.27.2",
+    "phpmd/phpmd": "2.15.0",
+    "phpro/grumphp": "2.16.0",
     "phpstan/extension-installer": "1.4.4",
     "phpstan/phpstan": "2.4.0",
     "phpstan/phpstan-deprecation-rules": "2.0.7",
@@ -52,8 +51,7 @@
     "roave/security-advisories": "dev-latest"
   },
   "suggest": {
-    "drupal/core-composer-scaffold": "Scaffold relevant files in project root. Add johnatas-x/angry-bearded to extra.drupal-scaffold.allowed-packages.",
-    "drupal/mago": "Drupal coding standards for Mago. Extend vendor/drupal/mago/drupal.mago.toml from your mago.toml."
+    "drupal/core-composer-scaffold": "Scaffold relevant files in project root. Add johnatas-x/angry-bearded to extra.drupal-scaffold.allowed-packages."
   },
   "minimum-stability": "dev",
   "prefer-stable": true,
@@ -76,7 +74,6 @@
           "overwrite": false,
           "path": "grumphp.yml.dist"
         },
-        "[project-root]/mago.toml.dist": "mago.toml.dist",
         "[project-root]/phpcs.xml.dist": "phpcs.xml.dist",
         "[project-root]/phpmd.xml.dist": "phpmd.xml.dist",
         "[project-root]/phpstan-drupal-deprecated.neon.dist": "phpstan-drupal-deprecated.neon.dist",

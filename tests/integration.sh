@@ -66,11 +66,11 @@ composer require -n --no-progress composer/installers \
 
 step "Require angry-bearded (README instructions)"
 # shellcheck disable=SC2086
-composer require -n --no-progress --dev johnatas-x/angry-bearded:99.0.0 $EXTRA_REQS
+composer require -n --no-progress --dev -W johnatas-x/angry-bearded:99.0.0 $EXTRA_REQS
 composer normalize -n
 composer show | grep -E '^(drupal/core |drupal/coder|phpstan/phpstan |phpro/grumphp|squizlabs|symfony/console|phpcompatibility)' || true
 
-for file in .editorconfig.dist .twig-cs-fixer.php.dist grumphp.yml.dist mago.toml.dist phpcs.xml.dist phpmd.xml.dist \
+for file in .editorconfig.dist .twig-cs-fixer.php.dist grumphp.yml.dist phpcs.xml.dist phpmd.xml.dist \
   phpstan-drupal-deprecated.neon.dist phpstan-drupal.neon.dist phpstan.neon.dist qodana.yaml.dist; do
   [ -f "$file" ] && pass "scaffolded $file" || fail "missing scaffolded $file"
 done
@@ -97,7 +97,7 @@ cp -r "$ROOT/tests/violations/web/." web/
 printf '{{ foo|raw  }}\n' >> web/themes/custom/ab_theme/templates/page.html.twig
 git add -A
 OUTPUT=$(vendor/bin/grumphp run --no-interaction --no-ansi 2>&1) && fail "violations not detected" || true
-for task in mago_format phpa phpcs phpmd3 phpmnd phpstan twigcs twigcsfixer; do
+for task in phpa phpcs phpmd phpmnd phpstan twigcs twigcsfixer; do
   if grep -qE "Running task [0-9]+/[0-9]+: $task\.\.\. ✘" <<<"$OUTPUT"; then pass "$task detects violations"; else fail "$task missed violations"; fi
 done
 

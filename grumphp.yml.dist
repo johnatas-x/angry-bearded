@@ -144,54 +144,6 @@ grumphp:
         label: null
         priority: 0
         task: null
-    mago_analyze:
-      no-stubs: false
-      retain-codes: [ ]
-      ignore-baseline: ~
-      sort: false
-      fix-mode: safe
-      minimum-report-level: ~
-      metadata:
-        blocking: true
-        enabled: false
-        label: null
-        priority: 0
-        task: null
-    mago_format:
-      metadata:
-        blocking: true
-        enabled: true
-        label: null
-        priority: 0
-        task: null
-    mago_guard:
-      mode: ~
-      no-stubs: ~
-      retain-codes: [ ]
-      ignore-baseline: ~
-      sort: ~
-      minimum-report-level: ~
-      metadata:
-        blocking: true
-        enabled: false
-        label: null
-        priority: 0
-        task: null
-    mago_lint:
-      semantics: false
-      pedantic: false
-      only: [ ]
-      retain-codes: [ ]
-      ignore-baseline: ~
-      sort: false
-      fix-mode: safe
-      minimum-report-level: ~
-      metadata:
-        blocking: false
-        enabled: true
-        label: null
-        priority: 0
-        task: null
     phpa:
       path: web/modules/custom
       exclude: [ ]
@@ -299,7 +251,7 @@ grumphp:
         label: null
         priority: 0
         task: null
-    phpmd3:
+    phpmd:
       whitelist_patterns:
         - /^web\/modules\/custom\/(.*)/
         - /^web\/themes\/custom\/(.*)/
@@ -393,9 +345,9 @@ grumphp:
         priority: 0
         task: null
     phpversion:
-      project: '8.3'
+      project: '8.1'
       metadata:
-        blocking: true
+        blocking: false # PHP 8.1 is end of life: warn only.
         enabled: true
         label: null
         priority: 0
