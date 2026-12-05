@@ -66,7 +66,7 @@ composer require -n --no-progress composer/installers \
 
 step "Require angry-bearded (README instructions)"
 # shellcheck disable=SC2086
-composer require -n --no-progress --dev johnatas-x/angry-bearded:99.0.0 $EXTRA_REQS
+composer require -n --no-progress --dev -W johnatas-x/angry-bearded:99.0.0 $EXTRA_REQS
 composer normalize -n
 composer show | grep -E '^(drupal/core |drupal/coder|phpstan/phpstan |phpro/grumphp|squizlabs|symfony/console|phpcompatibility)' || true
 
