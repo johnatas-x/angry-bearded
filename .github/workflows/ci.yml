@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [ main, 3.x ]
+    branches: [ main, 3.x, 2.x, 1.x ]
   pull_request:
   schedule:
     # Weekly, to catch upstream breakages (dev/alpha dependencies, new Drupal releases).
@@ -25,7 +25,7 @@ jobs:
 
       - uses: shivammathur/setup-php@v2
         with:
-          php-version: '8.4'
+          php-version: '8.3'
           extensions: bcmath
           tools: composer
           coverage: none
@@ -47,12 +47,13 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { php: '8.4', drupal: '~11.3.0' }
-          - { php: '8.5', drupal: '^11.4' }
+          - { php: '8.3', drupal: '^10.5' }
+          - { php: '8.3', drupal: '^11.3' }
+          - { php: '8.4', drupal: '^11.4' }
     env:
       DRUSH: '^13'
       # Must match the README installation instructions.
-      EXTRA_REQS: 'phpcompatibility/php-compatibility:dev-develop'
+      EXTRA_REQS: 'phpcompatibility/php-compatibility:*@alpha'
     steps:
       - uses: actions/checkout@v7
 

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <ruleset name="angry-bearded">
-    <description>PHP CodeSniffer configuration for Drupal 11 development.</description>
+    <description>PHP CodeSniffer configuration for Drupal 10/11 development.</description>
 
     <!-- Files -->
     <file>web/modules/custom</file>
@@ -25,7 +25,7 @@
     <exclude-pattern>*/\.bzr/*</exclude-pattern>
 
     <!-- Core config. -->
-    <config name="drupal_core_version" value="11"/>
+    <config name="drupal_core_version" value="10"/>
 
     <!-- Drupal coding standards. -->
     <rule ref="vendor/drupal/coder/coder_sniffer/Drupal"/>
@@ -139,6 +139,6 @@
 
     <!-- PHPCompatibility. -->
     <rule ref="PHPCompatibility"/>
-    <config name="testVersion" value="8.4-"/>
+    <config name="testVersion" value="8.3-"/>
 
 </ruleset>

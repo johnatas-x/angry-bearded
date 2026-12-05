@@ -1,6 +1,6 @@
 {
   "name": "johnatas-x/angry-bearded",
-  "description": "Pre-configured GrumPHP code quality toolkit for Drupal 11 projects.",
+  "description": "Pre-configured GrumPHP code quality toolkit for Drupal 10 and 11 projects.",
   "type": "library",
   "keywords": [
     "drupal",
@@ -23,19 +23,19 @@
     "source": "https://github.com/johnatas-x/angry-bearded"
   },
   "require": {
-    "php": ">=8.4",
+    "php": ">=8.3",
     "carthage-software/mago": "1.64.0",
-    "drupal/coder": "9.0.1",
+    "drupal/coder": "8.3.31",
     "ekino/phpstan-banned-code": "3.2.0",
     "ergebnis/composer-normalize": "2.59.0",
     "friendsoftwig/twigcs": "6.7.0",
     "johnatas-x/grumphp-phpa": "2.27.1",
     "johnatas-x/grumphp-phpdd": "2.27.1",
     "johnatas-x/phpcpd": "6.0.5",
-    "maglnet/composer-require-checker": "4.20.0",
+    "maglnet/composer-require-checker": "4.17.0",
     "mglaman/phpstan-drupal": "2.5.0",
     "php-parallel-lint/php-parallel-lint": "1.4.0",
-    "phpcompatibility/php-compatibility": "dev-develop",
+    "phpcompatibility/php-compatibility": "10.0.0-alpha2",
     "phpmd/phpmd": "3.0.0",
     "phpro/grumphp": "2.27.2",
     "phpstan/extension-installer": "1.4.4",
@@ -44,8 +44,8 @@
     "phpstan/phpstan-strict-rules": "2.1.3",
     "povils/phpmnd": "3.6.2",
     "shipmonk/dead-code-detector": "1.5.0",
-    "slevomat/coding-standard": "8.32.0",
-    "squizlabs/php_codesniffer": "4.0.4",
+    "slevomat/coding-standard": "8.22.1",
+    "squizlabs/php_codesniffer": "3.13.6",
     "vincentlanglet/twig-cs-fixer": "4.2.0"
   },
   "require-dev": {

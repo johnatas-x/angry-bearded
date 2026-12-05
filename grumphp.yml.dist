@@ -393,7 +393,7 @@ grumphp:
         priority: 0
         task: null
     phpversion:
-      project: '8.4'
+      project: '8.3'
       metadata:
         blocking: true
         enabled: true
