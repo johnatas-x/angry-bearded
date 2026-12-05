@@ -2,20 +2,16 @@
 
 /**
  * @file
- * Twig CS Fixer configuration: lint custom Drupal extensions only.
+ * Twig CS Fixer configuration of the project.
+ *
+ * Extends the Angry Bearded base configuration, updated with the package.
  */
 
 declare(strict_types=1);
 
-use TwigCsFixer\Config\Config;
-use TwigCsFixer\File\Finder;
+/** @var \TwigCsFixer\Config\Config $config */
+$config = require __DIR__ . '/vendor/johnatas-x/angry-bearded/config/twig-cs-fixer.php';
 
-$finder = (new Finder())->append([]);
+// Example: $config->allowNonFixableRules();
 
-foreach (['web/modules/custom', 'web/themes/custom'] as $directory) {
-  if (is_dir(__DIR__ . '/' . $directory)) {
-    $finder->in(__DIR__ . '/' . $directory);
-  }
-}
-
-return (new Config())->setFinder($finder);
+return $config;

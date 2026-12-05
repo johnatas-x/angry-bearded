@@ -1,28 +1,15 @@
+# PHPStan configuration of the project.
+#
+# Extends the Angry Bearded base configuration (vendor/johnatas-x/angry-bearded/config/phpstan.neon),
+# which is updated with the package. Parameters set here override the base ones, lists are merged.
 includes:
-  - phpstan-drupal.neon
+  - vendor/johnatas-x/angry-bearded/config/phpstan.neon
 
-parameters:
-  level: 10
-  reportUnmatchedIgnoredErrors: false
-  treatPhpDocTypesAsCertain: false
-  inferPrivatePropertyTypeFromConstructor: true
-  scanDirectories:
-    - vendor/drush/drush
-  paths:
-    - web/modules/custom
-    - web/themes/custom
-    # Add web/profiles/custom if your project has custom profiles.
-  excludePaths:
-    analyse:
-      - '*/tests/*'
-  shipmonkDeadCode:
-    detect:
-      deadMethods: true
-      deadConstants: true
-      deadEnumCases: true
-    usageProviders:
-      phpunit:
-        enabled: false
-  strictRules:
-    disallowedEmpty: false
-    strictArrayFilter: false
+# Examples:
+#
+# parameters:
+#   level: 8
+#   paths:
+#     - web/profiles/custom
+#   ignoreErrors:
+#     - '#^Call to an undefined method Drupal\\my_module\\.*#'
