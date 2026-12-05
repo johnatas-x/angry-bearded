@@ -70,10 +70,16 @@ composer require -n --no-progress --dev johnatas-x/angry-bearded:99.0.0 $EXTRA_R
 composer normalize -n
 composer show | grep -E '^(drupal/core |drupal/coder|phpstan/phpstan |phpro/grumphp|squizlabs|symfony/console|phpcompatibility)' || true
 
-for file in .editorconfig.dist .twig-cs-fixer.dist.php grumphp.yml.dist mago.toml phpcs.xml.dist phpmd.xml.dist \
+for file in .editorconfig.dist .twig-cs-fixer.php.dist grumphp.yml.dist mago.toml.dist phpcs.xml.dist phpmd.xml.dist \
   phpstan-drupal-deprecated.neon.dist phpstan-drupal.neon.dist phpstan.neon.dist qodana.yaml.dist; do
   [ -f "$file" ] && pass "scaffolded $file" || fail "missing scaffolded $file"
 done
+
+step "Copy configuration files without .dist (README)"
+for file in vendor/johnatas-x/angry-bearded/*.dist vendor/johnatas-x/angry-bearded/.*.dist; do
+  cp "$file" "$(basename "$file" .dist)"
+done
+ls -a
 
 cp -r "$ROOT/tests/fixture/web/." web/
 printf '/vendor/\n/web/core/\n/web/modules/contrib/\n/web/themes/contrib/\n' > .gitignore
@@ -94,7 +100,7 @@ for task in mago_format phpa phpcs phpmd3 phpmnd phpstan twigcs twigcsfixer; do
 done
 
 step "PHPStan deprecations-only config"
-OUTPUT=$(vendor/bin/phpstan analyse -c phpstan-drupal-deprecated.neon.dist --no-progress --error-format=raw 2>&1) || true
+OUTPUT=$(vendor/bin/phpstan analyse -c phpstan-drupal-deprecated.neon --no-progress --error-format=raw 2>&1) || true
 echo "$OUTPUT"
 if grep -q 'Call to deprecated method hello()' <<<"$OUTPUT" && [ "$(grep -cE '^/.*:[0-9]+:' <<<"$OUTPUT")" -eq 1 ]; then
   pass "only the deprecation is reported"

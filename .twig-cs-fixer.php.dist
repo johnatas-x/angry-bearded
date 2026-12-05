@@ -12,7 +12,7 @@ use TwigCsFixer\File\Finder;
 
 $finder = (new Finder())->append([]);
 
-foreach (['web/modules/custom', 'web/profiles/custom', 'web/themes/custom'] as $directory) {
+foreach (['web/modules/custom', 'web/themes/custom'] as $directory) {
   if (is_dir(__DIR__ . '/' . $directory)) {
     $finder->in(__DIR__ . '/' . $directory);
   }

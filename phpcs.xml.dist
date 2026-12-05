@@ -48,14 +48,13 @@
     <rule ref="SlevomatCodingStandard">
         <exclude name="SlevomatCodingStandard.Arrays.AlphabeticallySortedByKeys.IncorrectKeyOrder" />
         <exclude name="SlevomatCodingStandard.Attributes.AttributesOrder" />
-        <!-- Drupal uses {@inheritdoc}. -->
-        <exclude name="SlevomatCodingStandard.Commenting.AnnotationName.AnnotationNameIncorrect" />
         <exclude name="SlevomatCodingStandard.Classes.DisallowConstructorPropertyPromotion.DisallowedConstructorPropertyPromotion" />
         <exclude name="SlevomatCodingStandard.Classes.DisallowLateStaticBindingForConstants.DisallowedLateStaticBindingForConstant" />
         <exclude name="SlevomatCodingStandard.Classes.EmptyLinesAroundClassBraces.MultipleEmptyLinesAfterOpeningBrace" />
         <exclude name="SlevomatCodingStandard.Classes.EmptyLinesAroundClassBraces.MultipleEmptyLinesBeforeClosingBrace" />
         <exclude name="SlevomatCodingStandard.Classes.ForbiddenPublicProperty.ForbiddenPublicProperty" />
         <exclude name="SlevomatCodingStandard.Classes.ParentCallSpacing.IncorrectLinesCountBeforeControlStructure" />
+        <exclude name="SlevomatCodingStandard.Classes.ReadonlyClass.ClassCanBeReadonly" />
         <exclude name="SlevomatCodingStandard.Classes.RequireAbstractOrFinal.ClassNeitherAbstractNorFinal" />
         <exclude name="SlevomatCodingStandard.Classes.RequireSingleLineMethodSignature.RequiredSingleLineSignature" />
         <exclude name="SlevomatCodingStandard.Classes.SuperfluousInterfaceNaming.SuperfluousSuffix" />
@@ -126,6 +125,16 @@
     <!-- Mandatory for Drupal hooks & alters. -->
     <rule ref="SlevomatCodingStandard.TypeHints.ParameterTypeHint.MissingAnyTypeHint">
         <exclude-pattern>*.module</exclude-pattern>
+        <exclude-pattern>*/Hook/*Hooks.php</exclude-pattern>
+    </rule>
+
+    <!-- Drupal standard: {@inheritdoc} in lowercase. -->
+    <rule ref="SlevomatCodingStandard.Commenting.AnnotationName">
+        <properties>
+            <property name="annotations" type="array">
+                <element key="inheritdoc" value="inheritdoc"/>
+            </property>
+        </properties>
     </rule>
 
     <!-- PHPCompatibility. -->

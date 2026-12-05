@@ -10,6 +10,7 @@
     "code-quality",
     "git-hooks"
   ],
+  "license": "MIT",
   "authors": [
     {
       "name": "Johnatas",
@@ -51,7 +52,8 @@
     "roave/security-advisories": "dev-latest"
   },
   "suggest": {
-    "drupal/core-composer-scaffold": "Scaffold relevant files in project root. Add johnatas-x/angry-bearded to extra.drupal-scaffold.allowed-packages."
+    "drupal/core-composer-scaffold": "Scaffold relevant files in project root. Add johnatas-x/angry-bearded to extra.drupal-scaffold.allowed-packages.",
+    "drupal/mago": "Drupal coding standards for Mago. Extend vendor/drupal/mago/drupal.mago.toml from your mago.toml."
   },
   "minimum-stability": "dev",
   "prefer-stable": true,
@@ -68,17 +70,13 @@
     "drupal-scaffold": {
       "file-mapping": {
         "[project-root]/.editorconfig.dist": ".editorconfig.dist",
-        "[project-root]/.twig-cs-fixer.dist.php": ".twig-cs-fixer.dist.php",
+        "[project-root]/.twig-cs-fixer.php.dist": ".twig-cs-fixer.php.dist",
         "[project-root]/grumphp.yml.dist": {
           "mode": "replace",
           "overwrite": false,
           "path": "grumphp.yml.dist"
         },
-        "[project-root]/mago.toml": {
-          "mode": "replace",
-          "overwrite": false,
-          "path": "mago.toml.dist"
-        },
+        "[project-root]/mago.toml.dist": "mago.toml.dist",
         "[project-root]/phpcs.xml.dist": "phpcs.xml.dist",
         "[project-root]/phpmd.xml.dist": "phpmd.xml.dist",
         "[project-root]/phpstan-drupal-deprecated.neon.dist": "phpstan-drupal-deprecated.neon.dist",

@@ -7,6 +7,9 @@ parameters:
     - web/modules/custom
     - web/themes/custom
     # Add web/profiles/custom if your project has custom profiles.
+  excludePaths:
+    analyse:
+      - '*/tests/*'
   # Disable the other rulesets loaded by phpstan/extension-installer.
   strictRules:
     allRules: false

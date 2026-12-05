@@ -1,5 +1,5 @@
 includes:
-  - phpstan-drupal.neon.dist
+  - phpstan-drupal.neon
 
 parameters:
   level: 10
@@ -12,6 +12,9 @@ parameters:
     - web/modules/custom
     - web/themes/custom
     # Add web/profiles/custom if your project has custom profiles.
+  excludePaths:
+    analyse:
+      - '*/tests/*'
   shipmonkDeadCode:
     detect:
       deadMethods: true
