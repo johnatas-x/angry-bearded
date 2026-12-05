@@ -32,7 +32,6 @@
     "johnatas-x/grumphp-phpa": "2.27.1",
     "johnatas-x/grumphp-phpdd": "2.27.1",
     "johnatas-x/phpcpd": "6.0.5",
-    "maglnet/composer-require-checker": "4.20.0",
     "mglaman/phpstan-drupal": "2.5.0",
     "php-parallel-lint/php-parallel-lint": "1.4.0",
     "phpcompatibility/php-compatibility": "dev-develop",
@@ -53,7 +52,8 @@
   },
   "suggest": {
     "drupal/core-composer-scaffold": "Scaffold relevant files in project root. Add johnatas-x/angry-bearded to extra.drupal-scaffold.allowed-packages.",
-    "drupal/mago": "Drupal coding standards for Mago. Extend vendor/drupal/mago/drupal.mago.toml from your mago.toml."
+    "drupal/mago": "Drupal coding standards for Mago. Extend vendor/drupal/mago/drupal.mago.toml from your mago.toml.",
+    "maglnet/composer-require-checker": "Checks that your custom code only uses declared dependencies (composer_require_checker task). Use 4.20.x with Drupal 11 (Symfony 7)."
   },
   "minimum-stability": "dev",
   "prefer-stable": true,
@@ -80,7 +80,6 @@
         "[project-root]/phpcs.xml.dist": "phpcs.xml.dist",
         "[project-root]/phpmd.xml.dist": "phpmd.xml.dist",
         "[project-root]/phpstan-drupal-deprecated.neon.dist": "phpstan-drupal-deprecated.neon.dist",
-        "[project-root]/phpstan-drupal.neon.dist": "phpstan-drupal.neon.dist",
         "[project-root]/phpstan.neon.dist": "phpstan.neon.dist",
         "[project-root]/qodana.yaml.dist": "qodana.yaml.dist"
       }
