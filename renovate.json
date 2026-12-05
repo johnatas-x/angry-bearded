@@ -5,7 +5,12 @@
     ":assignee(johnatas-x)",
     ":reviewer(johnatas-x)"
   ],
-  "baseBranchPatterns": ["main", "3.x"],
+  "baseBranchPatterns": [
+    "main",
+    "3.x",
+    "2.x",
+    "1.x"
+  ],
   "prHourlyLimit": 3,
   "minimumReleaseAge": "2 days",
   "automerge": true,
@@ -30,24 +35,108 @@
     },
     {
       "groupName": "GitHub Actions",
-      "matchManagers": ["github-actions"]
+      "matchManagers": [
+        "github-actions"
+      ]
     },
     {
-      "description": "Maintenance branch: no major updates.",
-      "matchBaseBranches": ["3.x"],
-      "matchUpdateTypes": ["major"],
+      "description": "Maintenance branches: no major updates.",
+      "matchBaseBranches": [
+        "3.x",
+        "2.x",
+        "1.x"
+      ],
+      "matchUpdateTypes": [
+        "major"
+      ],
       "enabled": false
     },
     {
-      "description": "3.x targets Drupal 11 (Symfony 7): 4.21+ requires Symfony 8.",
-      "matchBaseBranches": ["3.x"],
-      "matchPackageNames": ["maglnet/composer-require-checker"],
+      "description": "3.x: consumers alias drupal/coder for drupal/core-dev 11 (README), any bump breaks their alias.",
+      "matchBaseBranches": [
+        "3.x"
+      ],
+      "matchPackageNames": [
+        "drupal/coder"
+      ],
+      "enabled": false
+    },
+    {
+      "description": "3.x targets Symfony 7.4 (Drupal 11): 4.21+ requires Symfony 8.",
+      "matchBaseBranches": [
+        "3.x"
+      ],
+      "matchPackageNames": [
+        "maglnet/composer-require-checker"
+      ],
       "allowedVersions": "<4.21.0"
     },
     {
-      "description": "3.x: consumers alias drupal/coder (README PHPUnit section), any bump breaks their alias.",
-      "matchBaseBranches": ["3.x"],
-      "matchPackageNames": ["drupal/coder"],
+      "description": "2.x targets Symfony 6.4 (Drupal 10): 4.18+ requires Symfony 7.2.",
+      "matchBaseBranches": [
+        "2.x"
+      ],
+      "matchPackageNames": [
+        "maglnet/composer-require-checker"
+      ],
+      "allowedVersions": "<4.18.0"
+    },
+    {
+      "description": "1.x/2.x stay on PHP_CodeSniffer 3 (Coder 8, compatible with drupal/core-dev 10/11).",
+      "matchBaseBranches": [
+        "2.x",
+        "1.x"
+      ],
+      "matchPackageNames": [
+        "squizlabs/php_codesniffer"
+      ],
+      "allowedVersions": "<4.0.0"
+    },
+    {
+      "description": "1.x/2.x stay on Coder 8 (compatible with drupal/core-dev 10/11).",
+      "matchBaseBranches": [
+        "2.x",
+        "1.x"
+      ],
+      "matchPackageNames": [
+        "drupal/coder"
+      ],
+      "allowedVersions": "<9.0.0"
+    },
+    {
+      "description": "Last Slevomat release supporting PHP_CodeSniffer 3.",
+      "matchBaseBranches": [
+        "2.x",
+        "1.x"
+      ],
+      "matchPackageNames": [
+        "slevomat/coding-standard"
+      ],
+      "allowedVersions": "<8.23.0"
+    },
+    {
+      "description": "10.0.0-alpha2 is the last PHPCompatibility release supporting PHP_CodeSniffer 3.",
+      "matchBaseBranches": [
+        "2.x",
+        "1.x"
+      ],
+      "matchPackageNames": [
+        "phpcompatibility/php-compatibility"
+      ],
+      "enabled": false
+    },
+    {
+      "description": "1.x supports PHP 8.1: these are the last compatible releases (GrumPHP 2.16 has no phpmd3 task).",
+      "matchBaseBranches": [
+        "1.x"
+      ],
+      "matchPackageNames": [
+        "johnatas-x/grumphp-**",
+        "phpro/grumphp",
+        "phpmd/phpmd",
+        "maglnet/composer-require-checker",
+        "ekino/phpstan-banned-code"
+      ],
       "enabled": false
     }
   ]
