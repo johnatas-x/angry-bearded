@@ -82,6 +82,8 @@ done
 ls -a
 
 cp -r "$ROOT/tests/fixture/web/." web/
+# OOP hooks (#[Hook]) exist since Drupal 11.1.
+[ -f web/core/lib/Drupal/Core/Hook/Attribute/Hook.php ] || rm -rf web/modules/custom/ab_test/src/Hook
 printf '/vendor/\n/web/core/\n/web/modules/contrib/\n/web/themes/contrib/\n' > .gitignore
 git init -q -b JIRA-1-integration-test
 git -c user.name=ci -c user.email=ci@example.com commit -qm "JIRA-1 Initial commit" --allow-empty --no-verify
