@@ -1,13 +1,17 @@
 # Mago configuration of the project.
 #
-# Extends the Angry Bearded base configuration (vendor/johnatas-x/angry-bearded/config/mago.toml),
-# which is updated with the package. Tables declared here are merged into the base ones, arrays are appended.
-extends = "vendor/johnatas-x/angry-bearded/config/mago.toml"
+# Extends the Mago for Drupal preset (Drupal coding standards rules and analyzer plugins), then the
+# Angry Bearded base configuration (vendor/johnatas-x/angry-bearded/config/mago.toml), both updated
+# with their packages. Tables declared here are merged into the base ones, arrays are appended.
+extends = [
+  "vendor/drupal/mago/drupal.mago.toml",
+  "vendor/johnatas-x/angry-bearded/config/mago.toml",
+]
 
 # Examples:
 #
 # # Lowest PHP version supported by the project.
-# php-version = "8.4.0"
+# php-version = "8.5.0"
 #
 # [linter.rules]
 # no-else-clause = { enabled = true }

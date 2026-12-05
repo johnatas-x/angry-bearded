@@ -32,7 +32,6 @@ grumphp:
     paths: [ ]
   extensions:
     - GrumphpPhpa\ExtensionLoader
-    - GrumphpPhpdd\ExtensionLoader
   testsuites: []
   tasks:
     composer:
@@ -261,28 +260,6 @@ grumphp:
         priority: 0
         task: null
       parallel: null
-    phpdd:
-      files:
-        - web/modules/custom
-        - web/themes/custom
-      target: '8.1' # Highest target supported by phpdd; PHPCompatibility covers newer versions.
-      after: ~
-      exclude: []
-      max_size: ~
-      file_extensions:
-        - inc
-        - install
-        - module
-        - php
-        - profile
-        - theme
-      skip_checks: []
-      metadata:
-        blocking: true
-        enabled: false # Deprecated, removed in 4.0: PHPCompatibility covers it.
-        label: null
-        priority: 0
-        task: null
     phplint:
       exclude: [ ]
       jobs: ~
@@ -396,7 +373,7 @@ grumphp:
         priority: 0
         task: null
     phpversion:
-      project: '8.4'
+      project: '8.5'
       metadata:
         blocking: true
         enabled: true

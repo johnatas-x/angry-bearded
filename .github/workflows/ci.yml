@@ -25,7 +25,7 @@ jobs:
 
       - uses: shivammathur/setup-php@v2
         with:
-          php-version: '8.4'
+          php-version: '8.5'
           extensions: bcmath
           tools: composer
           coverage: none
@@ -48,14 +48,15 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { php: '8.4', drupal: '~11.3.0' }
-          - { php: '8.5', drupal: '^11.4' }
+          # Switch to '^12' once Drupal 12.0.0 is released.
+          - { php: '8.5', drupal: '^12@rc' }
           # Experimental until pdepend supports PHP 8.6 (pdepend/pdepend#996, phpmd/phpmd#1370).
-          - { php: '8.6', drupal: '^11.4', experimental: true }
+          - { php: '8.6', drupal: '^12@rc', experimental: true }
     env:
-      DRUSH: '^13'
+      # No stable Drush release supports Drupal 12 yet.
+      DRUSH: ''
       # Must match the README installation instructions.
-      EXTRA_REQS: 'phpcompatibility/php-compatibility:dev-develop'
+      EXTRA_REQS: 'phpcompatibility/php-compatibility:*@alpha drupal/mago:*@beta'
     steps:
       - uses: actions/checkout@v7
 

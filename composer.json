@@ -1,6 +1,6 @@
 {
   "name": "johnatas-x/angry-bearded",
-  "description": "Pre-configured GrumPHP code quality toolkit for Drupal 11 projects.",
+  "description": "Pre-configured GrumPHP code quality toolkit for Drupal 12 projects.",
   "type": "library",
   "keywords": [
     "drupal",
@@ -23,18 +23,18 @@
     "source": "https://github.com/johnatas-x/angry-bearded"
   },
   "require": {
-    "php": ">=8.4",
+    "php": ">=8.5",
     "carthage-software/mago": "1.64.0",
     "drupal/coder": "9.0.1",
+    "drupal/mago": "1.0.0-beta1",
     "ekino/phpstan-banned-code": "3.2.0",
     "ergebnis/composer-normalize": "2.59.0",
     "friendsoftwig/twigcs": "6.7.0",
     "johnatas-x/grumphp-phpa": "2.27.1",
-    "johnatas-x/grumphp-phpdd": "2.27.1",
     "johnatas-x/phpcpd": "6.0.5",
     "mglaman/phpstan-drupal": "2.5.0",
     "php-parallel-lint/php-parallel-lint": "1.4.0",
-    "phpcompatibility/php-compatibility": "dev-develop",
+    "phpcompatibility/php-compatibility": "10.0.0-alpha3",
     "phpmd/phpmd": "3.0.0",
     "phpro/grumphp": "2.27.2",
     "phpstan/extension-installer": "1.4.4",
@@ -52,9 +52,14 @@
   },
   "suggest": {
     "drupal/core-composer-scaffold": "Scaffold relevant files in project root. Add johnatas-x/angry-bearded to extra.drupal-scaffold.allowed-packages.",
-    "drupal/mago": "Drupal coding standards for Mago. Extend vendor/drupal/mago/drupal.mago.toml from your mago.toml.",
-    "maglnet/composer-require-checker": "Checks that your custom code only uses declared dependencies (composer_require_checker task). Use 4.20.x with Drupal 11 (Symfony 7)."
+    "maglnet/composer-require-checker": "Checks that your custom code only uses declared dependencies (composer_require_checker task)."
   },
+  "repositories": [
+    {
+      "type": "composer",
+      "url": "https://packages.drupal.org/8"
+    }
+  ],
   "minimum-stability": "dev",
   "prefer-stable": true,
   "config": {
@@ -67,6 +72,9 @@
     "sort-packages": true
   },
   "extra": {
+    "branch-alias": {
+      "dev-main": "4.x-dev"
+    },
     "drupal-scaffold": {
       "file-mapping": {
         "[project-root]/.editorconfig.dist": ".editorconfig.dist",

@@ -9,8 +9,6 @@ parameters:
   reportUnmatchedIgnoredErrors: false
   treatPhpDocTypesAsCertain: false
   inferPrivatePropertyTypeFromConstructor: true
-  scanDirectories:
-    - %currentWorkingDirectory%/vendor/drush/drush
   paths:
     - %currentWorkingDirectory%/web/modules/custom
     - %currentWorkingDirectory%/web/themes/custom
