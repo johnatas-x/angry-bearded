@@ -62,16 +62,6 @@
       "enabled": false
     },
     {
-      "description": "3.x targets Symfony 7.4 (Drupal 11): 4.21+ requires Symfony 8.",
-      "matchBaseBranches": [
-        "3.x"
-      ],
-      "matchPackageNames": [
-        "maglnet/composer-require-checker"
-      ],
-      "allowedVersions": "<4.21.0"
-    },
-    {
       "description": "2.x targets Symfony 6.4 (Drupal 10): 4.18+ requires Symfony 7.2.",
       "matchBaseBranches": [
         "2.x"
