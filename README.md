@@ -261,6 +261,14 @@ Notable changes in 1.8 / 2.9 / 3.15 / 4.0:
   `ClassCanBeReadonly` excluded. `phpmd.xml`: CyclomaticComplexity 11, CouplingBetweenObjects 16.
 - `mago.toml`: aligned with the Mago for Drupal preset (4.x extends it).
 
+Coming from **1.x ≤ 1.7 or 2.x ≤ 2.1** (PHPStan 1 era), also:
+
+- `drupal-check` is replaced by PHPStan + phpstan-drupal: remove `GrumphpDrupalCheck\ExtensionLoader` and the `drupal_check` task from `grumphp.yml`.
+- PHPStan 2: remove `checkMissingIterableValueType` and `checkGenericClassInNonGenericObjectType` from `phpstan.neon`
+  (see the [PHPStan 2 upgrade guide](https://github.com/phpstan/phpstan/blob/2.1.x/UPGRADING.md)).
+- `phpcs.xml`: `SlevomatCodingStandard.Files.FunctionLength` is now `SlevomatCodingStandard.Functions.FunctionLength`.
+- Expect new findings from up-to-date Coder and Slevomat rules; most are fixed by `vendor/bin/phpcbf`.
+
 ## ⚠️ Known issues
 
 - **PHP 8.6 + PHPMD**: PHPMD's parallel workers crash on a deprecation raised by PDepend
