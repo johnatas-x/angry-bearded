@@ -71,7 +71,7 @@ composer normalize -n
 composer show | grep -E '^(drupal/core |drupal/coder|phpstan/phpstan |phpro/grumphp|squizlabs|symfony/console|phpcompatibility)' || true
 
 for file in .editorconfig.dist .twig-cs-fixer.php.dist grumphp.yml.dist mago.toml.dist phpcs.xml.dist phpmd.xml.dist \
-  phpstan-drupal-deprecated.neon.dist phpstan-drupal.neon.dist phpstan.neon.dist qodana.yaml.dist; do
+  phpstan-drupal-deprecated.neon.dist phpstan.neon.dist qodana.yaml.dist; do
   [ -f "$file" ] && pass "scaffolded $file" || fail "missing scaffolded $file"
 done
 

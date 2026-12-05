@@ -1,0 +1,31 @@
+# This configuration is very soft and reports only Drupal & Symfony deprecations.
+
+parameters:
+  customRulesetUsed: true
+  reportUnmatchedIgnoredErrors: false
+  paths:
+    - %currentWorkingDirectory%/web/modules/custom
+    - %currentWorkingDirectory%/web/themes/custom
+    # Add web/profiles/custom if your project has custom profiles.
+  excludePaths:
+    analyse:
+      - '*/tests/*'
+  # Disable the other rulesets loaded by phpstan/extension-installer.
+  strictRules:
+    allRules: false
+  shipmonkDeadCode:
+    detect:
+      deadMethods: false
+      deadConstants: false
+      deadEnumCases: false
+  banned_code:
+    nodes!: [ ]
+  ignoreErrors:
+    -
+      messages:
+        - '#Drupal calls should be avoided in classes, use dependency injection instead#'
+        - '#Plugin definitions cannot be altered.#'
+        - '#Missing cache backend declaration for performance.#'
+        - '#Plugin manager has cache backend specified but does not declare cache tags.#'
+        - '#cache tag might be unclear and does not contain the cache key in it.#'
+        - '#^Class .* extends @internal class#'

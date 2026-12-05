@@ -80,7 +80,6 @@
         "[project-root]/phpcs.xml.dist": "phpcs.xml.dist",
         "[project-root]/phpmd.xml.dist": "phpmd.xml.dist",
         "[project-root]/phpstan-drupal-deprecated.neon.dist": "phpstan-drupal-deprecated.neon.dist",
-        "[project-root]/phpstan-drupal.neon.dist": "phpstan-drupal.neon.dist",
         "[project-root]/phpstan.neon.dist": "phpstan.neon.dist",
         "[project-root]/qodana.yaml.dist": "qodana.yaml.dist"
       }
