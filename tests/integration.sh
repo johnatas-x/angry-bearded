@@ -97,7 +97,8 @@ cp -r "$ROOT/tests/violations/web/." web/
 printf '{{ foo|raw  }}\n' >> web/themes/custom/ab_theme/templates/page.html.twig
 git add -A
 OUTPUT=$(vendor/bin/grumphp run --no-interaction --no-ansi 2>&1) && fail "violations not detected" || true
-for task in mago_format phpa phpcs phpmd3 phpmnd phpstan twigcs twigcsfixer; do
+echo "$OUTPUT"
+for task in mago_format mago_lint phpa phpcs phpmd3 phpmnd phpstan twigcs twigcsfixer; do
   if grep -qE "Running task [0-9]+/[0-9]+: $task\.\.\. ✘" <<<"$OUTPUT"; then pass "$task detects violations"; else fail "$task missed violations"; fi
 done
 
