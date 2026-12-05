@@ -30,6 +30,8 @@ preserve-breaking-condition-expression = true
 preserve-redundant-logical-binary-expression-parentheses = true
 
 [linter.rules]
+# Drupal coding standards require uppercase TRUE, FALSE and NULL.
+lowercase-keyword = { enabled = false }
 constant-name = { enabled = true, level = "error" }
 interface-name = { enabled = true, psr = true, level = "error" }
 trait-name = { enabled = true, psr = true, level = "error" }

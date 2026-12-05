@@ -68,7 +68,7 @@ grumphp:
         - '*.php'
       metadata:
         blocking: true
-        enabled: true
+        enabled: false # Requires an "autoload" section in the root composer.json.
         label: null
         priority: 0
         task: null
@@ -194,14 +194,8 @@ grumphp:
         priority: 0
         task: null
     phpa:
-      path: web
-      exclude:
-        - web/core
-        - web/modules/contrib
-        - web/profiles/contrib
-        - web/sites
-        - web/themes/contrib
-        - web/.ht.router.php
+      path: web/modules/custom
+      exclude: [ ]
       metadata:
         blocking: false
         enabled: true
@@ -234,10 +228,7 @@ grumphp:
         priority: 0
         task: null
     phpcs:
-      standard:
-        - phpcs.xml
-        - vendor/drupal/coder/coder_sniffer/Drupal
-        - vendor/drupal/coder/coder_sniffer/DrupalPractice
+      standard: [ ] # Auto-discovers phpcs.xml, then phpcs.xml.dist.
       severity: ~
       error_severity: ~
       warning_severity: ~
@@ -320,7 +311,7 @@ grumphp:
       exclude: [ ]
       report_format: text
       ruleset:
-        - phpmd.xml
+        - phpmd.xml.dist
       triggered_by:
         - inc
         - install
@@ -447,10 +438,7 @@ grumphp:
         priority: 0
         task: null
     twigcsfixer:
-      paths:
-        - web/modules/custom
-        - web/profiles/custom
-        - web/themes/custom
+      paths: [ ] # Paths are defined in .twig-cs-fixer.dist.php.
       level: 'warning'
       config: ~
       report: 'text'

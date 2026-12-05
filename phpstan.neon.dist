@@ -1,5 +1,5 @@
 includes:
-  - phpstan-drupal.neon
+  - phpstan-drupal.neon.dist
 
 parameters:
   level: 10
@@ -10,7 +10,7 @@ parameters:
     - vendor/drush/drush
   paths:
     - web/modules/custom
-    - web/profiles/custom
+    # Add web/profiles/custom if your project has custom profiles.
     - web/themes/custom
   shipmonkDeadCode:
     detect:

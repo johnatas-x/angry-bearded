@@ -63,12 +63,17 @@
     "drupal-scaffold": {
       "file-mapping": {
         "[project-root]/.editorconfig.dist": ".editorconfig.dist",
+        "[project-root]/.twig-cs-fixer.dist.php": ".twig-cs-fixer.dist.php",
         "[project-root]/grumphp.yml.dist": {
           "mode": "replace",
           "overwrite": false,
           "path": "grumphp.yml.dist"
         },
-        "[project-root]/mago.toml.dist": "mago.toml.dist",
+        "[project-root]/mago.toml": {
+          "mode": "replace",
+          "overwrite": false,
+          "path": "mago.toml.dist"
+        },
         "[project-root]/phpcs.xml.dist": "phpcs.xml.dist",
         "[project-root]/phpmd.xml.dist": "phpmd.xml.dist",
         "[project-root]/phpstan-drupal-deprecated.neon.dist": "phpstan-drupal-deprecated.neon.dist",

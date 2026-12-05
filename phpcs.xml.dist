@@ -4,7 +4,7 @@
 
     <!-- Files -->
     <file>web/modules/custom</file>
-    <file>web/profiles/custom</file>
+    <!-- Add <file>web/profiles/custom</file> if your project has custom profiles. -->
     <file>web/themes/custom</file>
 
     <!-- Args -->
@@ -48,6 +48,8 @@
     <rule ref="SlevomatCodingStandard">
         <exclude name="SlevomatCodingStandard.Arrays.AlphabeticallySortedByKeys.IncorrectKeyOrder" />
         <exclude name="SlevomatCodingStandard.Attributes.AttributesOrder" />
+        <!-- Drupal uses {@inheritdoc}. -->
+        <exclude name="SlevomatCodingStandard.Commenting.AnnotationName.AnnotationNameIncorrect" />
         <exclude name="SlevomatCodingStandard.Classes.DisallowConstructorPropertyPromotion.DisallowedConstructorPropertyPromotion" />
         <exclude name="SlevomatCodingStandard.Classes.DisallowLateStaticBindingForConstants.DisallowedLateStaticBindingForConstant" />
         <exclude name="SlevomatCodingStandard.Classes.EmptyLinesAroundClassBraces.MultipleEmptyLinesAfterOpeningBrace" />
@@ -110,7 +112,7 @@
     <rule ref="SlevomatCodingStandard.Complexity.Cognitive">
         <properties>
             <property name="warningThreshold" value="21"/>
-            <property name="errorThreshold " value="21"/>
+            <property name="errorThreshold" value="21"/>
         </properties>
     </rule>
 
@@ -128,6 +130,6 @@
 
     <!-- PHPCompatibility. -->
     <rule ref="PHPCompatibility"/>
-    <config name="testVersion" value="8.5"/>
+    <config name="testVersion" value="8.4-"/>
 
 </ruleset>
