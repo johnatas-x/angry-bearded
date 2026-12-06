@@ -197,6 +197,7 @@ grumphp:
     phpa:
       path: web/modules/custom
       exclude: [ ]
+      extensions: [ php, module, inc, install, theme ]
       metadata:
         blocking: false
         enabled: true
