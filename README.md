@@ -17,15 +17,24 @@ The base configuration is intentionally strict. Your project extends it and only
 
 | Version | Drupal    | PHP          | Branch | Tested in CI with                                    |
 |---------|-----------|--------------|--------|------------------------------------------------------|
-| `^4`    | 12        | 8.5+ [¹]     | `main` | Drupal 12.0 on PHP 8.5 and 8.6                       |
-| `^3`    | 11.3+     | 8.4+ [¹]     | `3.x`  | Drupal 11.3 / PHP 8.4, 11.4 / PHP 8.5 and 8.6        |
+| `^4`    | 12        | 8.5+ [^1]    | `main` | Drupal 12.0 on PHP 8.5 and 8.6                       |
+| `^3`    | 11.3+     | 8.4+ [^1]    | `3.x`  | Drupal 11.3 / PHP 8.4, 11.4 / PHP 8.5 and 8.6        |
 | `^2`    | 10.5+, 11 | 8.3+         | `2.x`  | Drupal 10.6 and 11.3 / PHP 8.3, 11.4 / PHP 8.4       |
 | `^1`    | 10.5+     | 8.1, 8.2     | `1.x`  | Drupal 10.6 on PHP 8.1 and 8.2                       |
 
 All four branches are maintained: dependencies are updated automatically, and each combination above is installed and
 checked against a real Drupal project on every change (see [Maintenance](#-maintenance)).
 
-[¹]: PHP 8.6 is experimental, see [Known issues](#-known-issues).
+[^1]: PHP 8.6 is experimental, see [Known issues](#-known-issues).
+
+> [!IMPORTANT]
+> **Drupal 10 reaches end of life on December 9, 2026.** From that date:
+>
+> - `1.x` (Drupal 10 on PHP 8.1 / 8.2) is **no longer maintained**: PHP 8.1 is already end of life, and PHP 8.2
+>   reaches end of life on December 31, 2026.
+> - `2.x` is maintained for **Drupal 11 only** (PHP 8.3+).
+>
+> Plan your upgrade to Drupal 11 (`^3`, or `^2` on PHP 8.3) or Drupal 12 (`^4`).
 
 ## 🔧 Included tools
 
@@ -47,7 +56,7 @@ checked against a real Drupal project on every change (see [Maintenance](#-maint
 | `jsonlint`, `yamllint`, `xmllint`       | GrumPHP linters                                                                                                                              | ✅       |
 | `git_branch_name`, `git_commit_message` | Branch and commit message conventions. The `JIRA-123` pattern is an example: [adapt it](#commit-message-and-branch-name)                  | ✅       |
 | `composer_require_checker`              | [ComposerRequireChecker](https://github.com/maglnet/ComposerRequireChecker): needs an `autoload` section in your `composer.json`. Suggested (not installed) in 3.x and 4.x | ❌       |
-| `phpdd`                                 | [PhpDeprecationDetector](https://github.com/johnatas-x/grumphp-phpdd): deprecated (PHP ≤ 8.1 only, PHPCompatibility covers it), removed in 4.0 | ❌       |
+| `phpdd`                                 | [PhpDeprecationDetector](https://github.com/johnatas-x/PhpDeprecationDetector) (via [grumphp-phpdd](https://github.com/johnatas-x/grumphp-phpdd)): deprecated (PHPCompatibility covers it), removed in 4.0 | ❌       |
 | `git_blacklist`, `phpunit`              | GrumPHP                                                                                                                                      | ❌       |
 
 ## 🚀 Installation
@@ -283,7 +292,8 @@ configuration improves with each update.
 Notable base configuration changes:
 
 - `phpcs`: `standard: [ ]` (PHP_CodeSniffer finds `phpcs.xml` itself).
-- `phpa`: `path: web/modules/custom` (it crashed on missing directories).
+- `phpa`: `path: web/modules/custom` (it crashed on missing directories), and in 2.x and up
+  `extensions: [ php, module, inc, install, theme ]` (Drupal files were ignored).
 - `twigcsfixer`: `paths: [ ]`, paths now live in `.twig-cs-fixer.php` (missing directories are skipped).
 - `composer_require_checker`, `phpdd`: disabled. Before upgrading to 4.0, remove the `phpdd` task and the
   `GrumphpPhpdd\ExtensionLoader` extension from your `grumphp.yml`.
@@ -307,6 +317,19 @@ Notable base configuration changes:
   Until fixed upstream, disable the `phpmd3` task or hide deprecations (`error_reporting = E_ALL & ~E_DEPRECATED`).
 - **Drupal 12 + Drush**: no stable Drush release supports Drupal 12 yet.
 - **PHP 8.1** is end of life: 1.x keeps working, but `phpversion` warns and `roave/security-advisories` refuses PHP 8.1.
+
+## 🧩 Related projects
+
+Tools maintained alongside Angry Bearded, also usable on their own:
+
+| Package                                                                                     | What                                                                                 |
+|---------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------|
+| [johnatas-x/grumphp-phpa](https://github.com/johnatas-x/grumphp-phpa)                       | GrumPHP task for PHP Assumptions                                                     |
+| [johnatas-x/grumphp-phpdd](https://github.com/johnatas-x/grumphp-phpdd)                     | GrumPHP task for PhpDeprecationDetector                                              |
+| [johnatas-x/grumphp-drupal-check](https://github.com/johnatas-x/grumphp-drupal-check)       | GrumPHP task for drupal-check (Drupal 10 / 11)                                       |
+| [johnatas-x/php-assumptions](https://github.com/johnatas-x/php-assumptions)                 | Maintained fork of rskuipers/php-assumptions                                         |
+| [johnatas-x/php-deprecation-detector](https://github.com/johnatas-x/PhpDeprecationDetector) | Maintained fork of wapmorgan/PhpDeprecationDetector (PHP 5.3 → 8.5 targets)          |
+| [johnatas-x/phpcpd](https://github.com/johnatas-x/phpcpd)                                   | Maintained fork of sebastianbergmann/phpcpd (PHPUnit 10 → 13 components)             |
 
 ## 🛠 Maintenance
 
