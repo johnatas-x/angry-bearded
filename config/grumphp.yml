@@ -198,6 +198,7 @@ grumphp:
     phpa:
       path: web/modules/custom
       exclude: [ ]
+      extensions: [ php, module, inc, install, theme ]
       metadata:
         blocking: false
         enabled: true
@@ -265,7 +266,7 @@ grumphp:
       files:
         - web/modules/custom
         - web/themes/custom
-      target: '8.1' # Highest target supported by phpdd; PHPCompatibility covers newer versions.
+      target: '8.5'
       after: ~
       exclude: []
       max_size: ~
