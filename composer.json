@@ -24,7 +24,7 @@
   },
   "require": {
     "php": ">=8.3",
-    "carthage-software/mago": "1.64.0",
+    "carthage-software/mago": "1.65.0",
     "drupal/coder": "8.3.31",
     "ekino/phpstan-banned-code": "3.2.0",
     "ergebnis/composer-normalize": "2.59.0",
