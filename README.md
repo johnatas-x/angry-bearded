@@ -18,23 +18,24 @@ The base configuration is intentionally strict. Your project extends it and only
 | Version | Drupal    | PHP          | Branch | Tested in CI with                                    |
 |---------|-----------|--------------|--------|------------------------------------------------------|
 | `^4`    | 12        | 8.5+ [^1]    | `main` | Drupal 12.0 on PHP 8.5 and 8.6                       |
-| `^3`    | 11.3+     | 8.4+ [^1]    | `3.x`  | Drupal 11.3 / PHP 8.4, 11.4 / PHP 8.5 and 8.6        |
-| `^2`    | 10.5+, 11 | 8.3+         | `2.x`  | Drupal 10.6 and 11.3 / PHP 8.3, 11.4 / PHP 8.4       |
-| `^1`    | 10.5+     | 8.1, 8.2     | `1.x`  | Drupal 10.6 on PHP 8.1 and 8.2                       |
+| `^3`    | 11.3+     | 8.4+ [^1]    | `3.x`  | Drupal 11.3 / PHP 8.4, 11.5 / PHP 8.5 and 8.6        |
+| `^2`    | 11 [^2]   | 8.3+         | `2.x`  | Drupal 11.3 / PHP 8.3, 11.5 / PHP 8.4                |
+| `^1`    | 10.5+     | 8.1, 8.2     | `1.x`  | No longer maintained (Drupal 10 end of life)         |
 
-All four branches are maintained: dependencies are updated automatically, and each combination above is installed and
-checked against a real Drupal project on every change (see [Maintenance](#-maintenance)).
+`main`, `3.x` and `2.x` are maintained: dependencies are updated automatically, and each combination above is installed
+and checked against a real Drupal project on every change (see [Maintenance](#-maintenance)).
 
 [^1]: PHP 8.6 is experimental, see [Known issues](#-known-issues).
+[^2]: `^2` still installs on Drupal 10.5+, but is no longer tested there.
 
 > [!IMPORTANT]
-> **Drupal 10 reaches end of life on December 9, 2026.** From that date:
+> **Drupal 10 reached end of life on December 9, 2026.** Since then:
 >
-> - `1.x` (Drupal 10 on PHP 8.1 / 8.2) is **no longer maintained**: PHP 8.1 is already end of life, and PHP 8.2
->   reaches end of life on December 31, 2026.
+> - `1.x` (Drupal 10 on PHP 8.1 / 8.2) is **no longer maintained**: PHP 8.1 is end of life, and PHP 8.2 reaches
+>   end of life on December 31, 2026.
 > - `2.x` is maintained for **Drupal 11 only** (PHP 8.3+).
 >
-> Plan your upgrade to Drupal 11 (`^3`, or `^2` on PHP 8.3) or Drupal 12 (`^4`).
+> Upgrade to Drupal 11 (`^3`, or `^2` on PHP 8.3) or Drupal 12 (`^4`).
 
 ## 🔧 Included tools
 
@@ -78,10 +79,10 @@ composer require --dev -W johnatas-x/angry-bearded:^4 "phpcompatibility/php-comp
 # Drupal 11.3+
 composer require --dev -W johnatas-x/angry-bearded:^3 phpcompatibility/php-compatibility:dev-develop
 
-# Drupal 10.5+ / 11 on PHP 8.3+
+# Drupal 11 on PHP 8.3+
 composer require --dev -W johnatas-x/angry-bearded:^2 "phpcompatibility/php-compatibility:*@alpha"
 
-# Drupal 10.5+ on PHP 8.1 / 8.2
+# Drupal 10.5+ on PHP 8.1 / 8.2 (no longer maintained)
 composer require --dev -W johnatas-x/angry-bearded:^1 "phpcompatibility/php-compatibility:*@alpha"
 ```
 
@@ -333,7 +334,8 @@ Tools maintained alongside Angry Bearded, also usable on their own:
 
 ## 🛠 Maintenance
 
-- One branch per major: `main` (4.x), `3.x`, `2.x`, `1.x`. Fix the oldest affected branch first, then port upward.
+- One branch per major: `main` (4.x), `3.x`, `2.x` (`1.x` no longer maintained). Fix the oldest affected branch first,
+  then port upward.
 - Dependencies are pinned and updated by [Renovate](renovate.json) on all branches, automerged when CI passes.
   Per-branch caps keep each branch compatible with its Drupal / PHP versions.
 - CI ([`ci.yml`](.github/workflows/ci.yml)) installs the package in a real Drupal project for each supported combination,

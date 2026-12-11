@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [ main, 3.x, 2.x, 1.x ]
+    branches: [ main, 3.x, 2.x ]
   pull_request:
   schedule:
     # Weekly, to catch upstream breakages (dev/alpha dependencies, new Drupal releases).
@@ -47,7 +47,6 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { php: '8.3', drupal: '^10.5' }
           - { php: '8.3', drupal: '^11.3' }
           - { php: '8.4', drupal: '^11.4' }
     env:
