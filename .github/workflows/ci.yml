@@ -48,10 +48,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          # Switch to '^12' once Drupal 12.0.0 is released.
-          - { php: '8.5', drupal: '^12@rc' }
+          - { php: '8.5', drupal: '^12' }
           # Experimental until pdepend supports PHP 8.6 (pdepend/pdepend#996, phpmd/phpmd#1370).
-          - { php: '8.6', drupal: '^12@rc', experimental: true }
+          - { php: '8.6', drupal: '^12', experimental: true }
     env:
       # No stable Drush release supports Drupal 12 yet.
       DRUSH: ''

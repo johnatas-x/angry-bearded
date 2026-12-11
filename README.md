@@ -343,5 +343,5 @@ Tools maintained alongside Angry Bearded, also usable on their own:
   and catches [known violations](tests/violations).
 - Run the same test locally with Docker (`tests/docker.sh <php> <drupal constraint>`), e.g. on `main`:
   ```bash
-  EXTRA_REQS='phpcompatibility/php-compatibility:*@alpha drupal/mago:*@beta' tests/docker.sh 8.5 '^12@rc'
+  EXTRA_REQS='phpcompatibility/php-compatibility:*@alpha drupal/mago:*@beta' tests/docker.sh 8.5 '^12'
   ```
