@@ -8,8 +8,7 @@
   "baseBranchPatterns": [
     "main",
     "3.x",
-    "2.x",
-    "1.x"
+    "2.x"
   ],
   "prHourlyLimit": 3,
   "minimumReleaseAge": "2 days",
@@ -43,8 +42,7 @@
       "description": "Maintenance branches: no major updates.",
       "matchBaseBranches": [
         "3.x",
-        "2.x",
-        "1.x"
+        "2.x"
       ],
       "matchUpdateTypes": [
         "major"
@@ -72,10 +70,9 @@
       "allowedVersions": "<4.18.0"
     },
     {
-      "description": "1.x/2.x stay on PHP_CodeSniffer 3 (Coder 8, compatible with drupal/core-dev 10/11).",
+      "description": "2.x stays on PHP_CodeSniffer 3 (Coder 8, compatible with drupal/core-dev 10/11).",
       "matchBaseBranches": [
-        "2.x",
-        "1.x"
+        "2.x"
       ],
       "matchPackageNames": [
         "squizlabs/php_codesniffer"
@@ -83,10 +80,9 @@
       "allowedVersions": "<4.0.0"
     },
     {
-      "description": "1.x/2.x stay on Coder 8 (compatible with drupal/core-dev 10/11).",
+      "description": "2.x stays on Coder 8 (compatible with drupal/core-dev 10/11).",
       "matchBaseBranches": [
-        "2.x",
-        "1.x"
+        "2.x"
       ],
       "matchPackageNames": [
         "drupal/coder"
@@ -96,8 +92,7 @@
     {
       "description": "Last Slevomat release supporting PHP_CodeSniffer 3.",
       "matchBaseBranches": [
-        "2.x",
-        "1.x"
+        "2.x"
       ],
       "matchPackageNames": [
         "slevomat/coding-standard"
@@ -107,25 +102,10 @@
     {
       "description": "10.0.0-alpha2 is the last PHPCompatibility release supporting PHP_CodeSniffer 3.",
       "matchBaseBranches": [
-        "2.x",
-        "1.x"
+        "2.x"
       ],
       "matchPackageNames": [
         "phpcompatibility/php-compatibility"
-      ],
-      "enabled": false
-    },
-    {
-      "description": "1.x supports PHP 8.1: these are the last compatible releases (GrumPHP 2.16 has no phpmd3 task).",
-      "matchBaseBranches": [
-        "1.x"
-      ],
-      "matchPackageNames": [
-        "johnatas-x/grumphp-**",
-        "phpro/grumphp",
-        "phpmd/phpmd",
-        "maglnet/composer-require-checker",
-        "ekino/phpstan-banned-code"
       ],
       "enabled": false
     }
