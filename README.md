@@ -300,6 +300,8 @@ PHPUnit and `drupal/core-dev` are not bundled: their versions depend on your Dru
   If your `mago.toml` extends the Mago for Drupal preset, these rules are now enabled after it. `halstead` and
   `excessive-nesting` disabled, as in the preset.
 - Mago: `.ddev/**` and `web/sites/**` excluded from the sources (GrumPHP passes them to `mago_format`/`mago_lint`).
+- `phpmd.xml`: PHPMD 3 names thresholds `maximum` and only reports values above them. A PHPMD 2 name such as
+  `reportLevel` is still read as `maximum`: rename it (lower it by one to also report the value itself, as PHPMD 2 did).
 
 ### To 1.8 / 2.9 / 3.15 / 4.0
 
