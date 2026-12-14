@@ -10,8 +10,8 @@ extends = [
 
 # Examples:
 #
-# # Lowest PHP version supported by the project.
-# php-version = "8.5.0"
+# # Lowest PHP version supported by the project, if newer than the base one.
+# php-version = "8.6.0"
 #
 # [linter.rules]
 # no-else-clause = { enabled = true }
