@@ -229,6 +229,30 @@ paths can't be removed from your `mago.toml` (arrays are appended): add a `web/t
 For custom install profiles, add `web/profiles/custom` to `phpstan.neon` (`parameters.paths`), `phpcs.xml` (`<file>`),
 `mago.toml` (`source.paths`) and `.twig-cs-fixer.php`.
 
+### PHP version
+
+The base configuration targets the lowest PHP version of its branch (see [Which version?](#-which-version)):
+PHPCompatibility reports functions missing in that version, e.g. `array_first()` (PHP 8.5) in 3.x, which supports PHP 8.4.
+If your project requires a newer PHP version, raise it in your project files:
+
+```xml
+<!-- phpcs.xml, after the base <rule ref> -->
+<config name="testVersion" value="8.5-"/>
+```
+
+```toml
+# mago.toml
+php-version = "8.5.0"
+```
+
+```yaml
+# grumphp.yml
+grumphp:
+  tasks:
+    phpversion:
+      project: '8.5'
+```
+
 ### Deprecations only (soft mode)
 
 For legacy projects, point the `phpstan` task to the soft configuration, which only reports Drupal and Symfony deprecations:
