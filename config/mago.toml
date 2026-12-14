@@ -69,6 +69,8 @@ tagged-todo = { enabled = false }
 # Advice that Drupal's standard doesn't ask for.
 assert-description = { enabled = false }
 braced-string-interpolation = { enabled = false }
+excessive-nesting = { enabled = false }
+halstead = { enabled = false }
 literal-named-argument = { enabled = false }
 no-boolean-flag-parameter = { enabled = false }
 no-else-clause = { enabled = false }
@@ -77,6 +79,15 @@ prefer-arrow-function = { enabled = false }
 prefer-first-class-callable = { enabled = false }
 prefer-static-closure = { enabled = false }
 readable-literal = { enabled = false }
+# Allowed by PHPStan (strictRules.disallowedEmpty: false) and common in Drupal.
+no-empty = { enabled = false }
+# Complexity and size thresholds aligned with PHPMD (codesize ruleset defaults, config/phpmd.xml).
+cyclomatic-complexity = { enabled = true, threshold = 50, method-threshold = 10 }
+excessive-parameter-list = { enabled = true, threshold = 10 }
+too-many-methods = { enabled = true, threshold = 25 }
+too-many-properties = { enabled = true, threshold = 15 }
+# No PHPMD equivalent.
+kan-defect = { enabled = true, threshold = 1.7 }
 
 [twig.formatter]
 # Drupal indents Twig templates by two spaces.
