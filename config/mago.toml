@@ -16,7 +16,11 @@ paths = [
   "web/themes/custom",
 ]
 includes = ["vendor", "web/core"]
-excludes = ["**/tests/**"]
+excludes = [
+  "**/tests/**",
+  ".ddev/**",
+  "web/sites/**",
+]
 
 [formatter]
 preserve-breaking-member-access-chain = true
