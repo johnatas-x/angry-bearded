@@ -3,16 +3,13 @@
 
 includes:
   - phpstan-drupal.neon
+  - phpstan-paths.php
 
 parameters:
   level: 10
   reportUnmatchedIgnoredErrors: false
   treatPhpDocTypesAsCertain: false
   inferPrivatePropertyTypeFromConstructor: true
-  paths:
-    - %currentWorkingDirectory%/web/modules/custom
-    - %currentWorkingDirectory%/web/themes/custom
-    # Add web/profiles/custom if your project has custom profiles.
   excludePaths:
     analyse:
       - '*/tests/*'

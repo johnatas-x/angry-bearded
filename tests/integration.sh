@@ -92,6 +92,16 @@ git add -A
 step "GrumPHP on clean code"
 if vendor/bin/grumphp run --no-interaction --no-ansi; then pass "clean code"; else fail "clean code"; fi
 
+step "GrumPHP without custom theme (README)"
+mv web/themes/custom "$WORK/themes-custom"
+cp phpcs.xml "$WORK/phpcs.xml"
+sed -i '\#<file>web/themes/custom</file>#d' phpcs.xml
+git add -A
+if vendor/bin/grumphp run --no-interaction --no-ansi; then pass "no custom theme"; else fail "no custom theme"; fi
+mv "$WORK/themes-custom" web/themes/custom
+cp "$WORK/phpcs.xml" phpcs.xml
+git add -A
+
 step "GrumPHP on code with violations"
 cp -r "$ROOT/tests/violations/web/." web/
 printf '{{ foo|raw  }}\n' >> web/themes/custom/ab_theme/templates/page.html.twig
