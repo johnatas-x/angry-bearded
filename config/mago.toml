@@ -20,6 +20,8 @@ includes = ["vendor"]
 excludes = [
   "**/node_modules/**",
   "**/tests/**",
+  ".ddev/**",
+  "web/sites/**",
 ]
 extensions = ["inc", "install", "module", "php", "profile", "theme", "engine"]
 

@@ -299,6 +299,7 @@ PHPUnit and `drupal/core-dev` are not bundled: their versions depend on your Dru
   `too-many-methods` (25) and `too-many-properties` (15) aligned with PHPMD; `kan-defect` threshold raised to 1.7.
   If your `mago.toml` extends the Mago for Drupal preset, these rules are now enabled after it. `halstead` and
   `excessive-nesting` disabled, as in the preset.
+- Mago: `.ddev/**` and `web/sites/**` excluded from the sources (GrumPHP passes them to `mago_format`/`mago_lint`).
 
 ### To 1.8 / 2.9 / 3.15 / 4.0
 
