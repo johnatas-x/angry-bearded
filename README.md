@@ -251,6 +251,11 @@ In 2.x and 3.x, the base configuration follows the same settings without the ext
 `composer require --dev "drupal/mago:*@beta"`, then set `extends = ["vendor/drupal/mago/drupal.mago.toml", "vendor/johnatas-x/angry-bearded/config/mago.toml"]`
 in your `mago.toml`.
 
+In 2.x and 3.x, the base configuration doesn't report `empty()` (allowed by PHPStan, common in Drupal), and aligns
+Mago's complexity and size rules with PHPMD (`cyclomatic-complexity`, `excessive-parameter-list`, `too-many-methods`,
+`too-many-properties`), so both tools agree. It disables `halstead` and `excessive-nesting` like the preset (no PHPMD
+equivalent). In 4.x, the preset disables all these rules (PHPMD reports them).
+
 ### Commit banners
 
 The Drupal logo celebrates successful runs, the grumpy one scolds failures (`resources/happy.txt` is also available).
@@ -290,6 +295,10 @@ PHPUnit and `drupal/core-dev` are not bundled: their versions depend on your Dru
 
 - PHPStan: missing custom code directories are skipped (`config/phpstan-paths.php`). If your `phpstan.neon` replaced
   the base `paths` to work around a missing `web/themes/custom`, you can remove that override.
+- Mago (2.x, 3.x): `no-empty` disabled; `cyclomatic-complexity` (class 50, method 10), `excessive-parameter-list` (10),
+  `too-many-methods` (25) and `too-many-properties` (15) aligned with PHPMD; `kan-defect` threshold raised to 1.7.
+  If your `mago.toml` extends the Mago for Drupal preset, these rules are now enabled after it. `halstead` and
+  `excessive-nesting` disabled, as in the preset.
 
 ### To 1.8 / 2.9 / 3.15 / 4.0
 
