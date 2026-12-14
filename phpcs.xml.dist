@@ -17,6 +17,9 @@
     <arg value="w"/>
 
     <!-- Examples:
+    Lowest PHP version supported by the project, if newer than the base one (PHPCompatibility).
+    <config name="testVersion" value="8.4-"/>
+
     <exclude-pattern>web/modules/custom/legacy_module/*</exclude-pattern>
 
     <rule ref="SlevomatCodingStandard.Functions.FunctionLength">
