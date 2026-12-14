@@ -6,6 +6,7 @@
     <rule ref="./vendor/johnatas-x/angry-bearded/config/phpcs.xml"/>
 
     <file>web/modules/custom</file>
+    <!-- Remove if your project has no custom theme: PHP_CodeSniffer fails on missing paths. -->
     <file>web/themes/custom</file>
     <!-- Add <file>web/profiles/custom</file> if your project has custom profiles. -->
 

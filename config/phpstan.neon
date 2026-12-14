@@ -3,6 +3,7 @@
 
 includes:
   - phpstan-drupal.neon
+  - phpstan-paths.php
 
 parameters:
   level: 10
@@ -11,10 +12,6 @@ parameters:
   inferPrivatePropertyTypeFromConstructor: true
   scanDirectories:
     - %currentWorkingDirectory%/vendor/drush/drush
-  paths:
-    - %currentWorkingDirectory%/web/modules/custom
-    - %currentWorkingDirectory%/web/themes/custom
-    # Add web/profiles/custom if your project has custom profiles.
   excludePaths:
     analyse:
       - '*/tests/*'

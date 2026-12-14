@@ -223,6 +223,9 @@ grumphp:
 ### Paths
 
 Custom code paths are `web/modules/custom` and `web/themes/custom`; tests directories are excluded.
+Without custom theme, remove `<file>web/themes/custom</file>` from `phpcs.xml` (PHP_CodeSniffer fails on missing paths).
+PHPStan, phpa, phpcpd and Twig CS Fixer skip missing directories; Mago only warns (`Failed to walk`), and its base
+paths can't be removed from your `mago.toml` (arrays are appended): add a `web/themes/custom/.gitkeep` to silence it.
 For custom install profiles, add `web/profiles/custom` to `phpstan.neon` (`parameters.paths`), `phpcs.xml` (`<file>`),
 `mago.toml` (`source.paths`) and `.twig-cs-fixer.php`.
 
@@ -282,6 +285,11 @@ PHPUnit and `drupal/core-dev` are not bundled: their versions depend on your Dru
 3. Enable (and configure) the `phpunit` task in your `grumphp.yml`.
 
 ## ⬆️ Upgrading
+
+### To 2.11 / 3.17 / 4.1
+
+- PHPStan: missing custom code directories are skipped (`config/phpstan-paths.php`). If your `phpstan.neon` replaced
+  the base `paths` to work around a missing `web/themes/custom`, you can remove that override.
 
 ### To 1.8 / 2.9 / 3.15 / 4.0
 
@@ -343,5 +351,5 @@ Tools maintained alongside Angry Bearded, also usable on their own:
   and catches [known violations](tests/violations).
 - Run the same test locally with Docker (`tests/docker.sh <php> <drupal constraint>`), e.g. on `main`:
   ```bash
-  EXTRA_REQS='phpcompatibility/php-compatibility:*@alpha drupal/mago:*@beta' tests/docker.sh 8.5 '^12@rc'
+  EXTRA_REQS='phpcompatibility/php-compatibility:*@alpha drupal/mago:*@beta' tests/docker.sh 8.5 '^12'
   ```
