@@ -2,7 +2,7 @@
 # Runs tests/integration.sh in Docker for a given PHP version.
 #
 # Usage: tests/docker.sh <php-version> <drupal-constraint>
-# Env (forwarded): DRUSH, EXTRA_REQS
+# Env (forwarded): DRUSH, EXTRA_REQS, COMPOSER_NO_SECURITY_BLOCKING
 set -euo pipefail
 
 PHP=${1:?Usage: $0 <php-version> <drupal-constraint>}
@@ -20,6 +20,7 @@ RUN apk add --no-cache bash git unzip libzip-dev libpng-dev icu-dev \
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 DOCKERFILE
 
-docker run --rm -e DRUSH="${DRUSH:-}" -e EXTRA_REQS="${EXTRA_REQS:-}" -e COMPOSER_ALLOW_SUPERUSER=1 \
+docker run --rm -e DRUSH="${DRUSH:-}" -e EXTRA_REQS="${EXTRA_REQS:-}" \
+  -e COMPOSER_NO_SECURITY_BLOCKING="${COMPOSER_NO_SECURITY_BLOCKING:-}" -e COMPOSER_ALLOW_SUPERUSER=1 \
   -v "$ROOT:/package:ro" -v "${COMPOSER_CACHE_DIR:-$HOME/.cache/composer}:/root/.cache/composer" \
   "$IMAGE" bash /package/tests/integration.sh "$DRUPAL" /tmp/work

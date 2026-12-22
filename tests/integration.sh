@@ -6,6 +6,7 @@
 # Env:
 #   DRUSH       Drush constraint to install (optional, e.g. "^13").
 #   EXTRA_REQS  Extra dev requirements, as documented in README.md.
+#   COMPOSER_NO_SECURITY_BLOCKING  Set for EOL Drupal minors: installs and ignores their advisories.
 set -euo pipefail
 
 DRUPAL=${1:?Usage: $0 <drupal-constraint> [work-dir]}
@@ -67,6 +68,15 @@ composer require -n --no-progress composer/installers \
 step "Require angry-bearded (README instructions)"
 # shellcheck disable=SC2086
 composer require -n --no-progress --dev -W johnatas-x/angry-bearded:99.0.0 $EXTRA_REQS
+if [ -n "${COMPOSER_NO_SECURITY_BLOCKING:-}" ]; then
+  # EOL Drupal minor (no secure release): ignore its known advisories, or securitychecker fails on clean code.
+  ids=$(composer audit -n --locked --format=json | php -r '
+    foreach (json_decode(stream_get_contents(STDIN), true)["advisories"] ?? [] as $list) {
+      foreach ($list as $advisory) { echo $advisory["advisoryId"], " "; }
+    }') || true
+  # shellcheck disable=SC2086
+  [ -z "$ids" ] || composer config audit.ignore --json "[\"$(echo $ids | sed 's/ /","/g')\"]"
+fi
 composer normalize -n
 composer show | grep -E '^(drupal/core |drupal/coder|phpstan/phpstan |phpro/grumphp|squizlabs|symfony/console|phpcompatibility)' || true
 
