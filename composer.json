@@ -46,7 +46,7 @@
     "shipmonk/dead-code-detector": "1.6.1",
     "slevomat/coding-standard": "8.22.1",
     "squizlabs/php_codesniffer": "3.13.6",
-    "vincentlanglet/twig-cs-fixer": "4.2.0"
+    "vincentlanglet/twig-cs-fixer": "4.2.1"
   },
   "require-dev": {
     "roave/security-advisories": "dev-latest"
