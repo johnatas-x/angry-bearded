@@ -48,7 +48,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { php: '8.4', drupal: '~11.3.0' }
+          # 11.3 is EOL: no release fixes SA-CORE-2026-020, composer blocks them all.
+          - { php: '8.4', drupal: '~11.3.0', eol: true }
           - { php: '8.5', drupal: '^11.4' }
           # Experimental until pdepend supports PHP 8.6 (pdepend/pdepend#996, phpmd/phpmd#1370).
           - { php: '8.6', drupal: '^11.4', experimental: true }
@@ -56,6 +57,7 @@ jobs:
       DRUSH: '^13'
       # Must match the README installation instructions.
       EXTRA_REQS: 'phpcompatibility/php-compatibility:dev-develop'
+      COMPOSER_NO_SECURITY_BLOCKING: ${{ matrix.eol && '1' || '' }}
     steps:
       - uses: actions/checkout@v7
 
