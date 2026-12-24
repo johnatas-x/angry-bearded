@@ -26,7 +26,7 @@
     "php": ">=8.5",
     "carthage-software/mago": "1.68.0",
     "drupal/coder": "9.0.1",
-    "drupal/mago": "1.0.0-beta1",
+    "drupal/mago": "1.0.0-beta2",
     "ekino/phpstan-banned-code": "3.2.0",
     "ergebnis/composer-normalize": "2.59.0",
     "friendsoftwig/twigcs": "6.7.0",
