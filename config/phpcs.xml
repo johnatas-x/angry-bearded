@@ -46,6 +46,8 @@
         <exclude name="SlevomatCodingStandard.Classes.ParentCallSpacing.IncorrectLinesCountBeforeControlStructure" />
         <exclude name="SlevomatCodingStandard.Classes.RequireAbstractOrFinal.ClassNeitherAbstractNorFinal" />
         <exclude name="SlevomatCodingStandard.Classes.RequireSingleLineMethodSignature.RequiredSingleLineSignature" />
+        <!-- Drupal standard: exception class names end in "Exception" (Mago drupal/exception-suffix). -->
+        <exclude name="SlevomatCodingStandard.Classes.SuperfluousExceptionNaming.SuperfluousSuffix" />
         <exclude name="SlevomatCodingStandard.Classes.SuperfluousInterfaceNaming.SuperfluousSuffix" />
         <exclude name="SlevomatCodingStandard.Classes.SuperfluousTraitNaming.SuperfluousSuffix" />
         <exclude name="SlevomatCodingStandard.Commenting.DocCommentSpacing.IncorrectLinesCountBetweenDifferentAnnotationsTypes" />
@@ -115,6 +117,12 @@
     <rule ref="SlevomatCodingStandard.TypeHints.ParameterTypeHint.MissingAnyTypeHint">
         <exclude-pattern>*.module</exclude-pattern>
         <exclude-pattern>*/Hook/*Hooks.php</exclude-pattern>
+    </rule>
+
+    <!-- Symfony console commands follow the lifecycle order (configure, initialize, interact, execute),
+         whatever their visibility (execute() is often widened to public). -->
+    <rule ref="SlevomatCodingStandard.Classes.ClassStructure.IncorrectGroupOrder">
+        <exclude-pattern>*/src/Command/*Command.php</exclude-pattern>
     </rule>
 
     <!-- Drupal standard: {@inheritdoc} in lowercase. -->
