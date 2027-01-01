@@ -60,9 +60,13 @@ cat > composer.json <<JSON
 }
 JSON
 case "$DRUPAL" in *@*) composer config minimum-stability "${DRUPAL#*@}" ;; esac
-composer require -n --no-progress composer/installers \
+# Drupal core is only a test fixture: install it despite its advisories, then ignore them (blocking and
+# securitychecker) for every package installed here. angry-bearded's own dependencies stay checked.
+COMPOSER_NO_SECURITY_BLOCKING=1 composer require -n --no-progress composer/installers \
   "drupal/core-composer-scaffold:${DRUPAL%@*}" "drupal/core-recommended:${DRUPAL%@*}" \
   ${DRUSH:+"drush/drush:$DRUSH"}
+composer config --json policy.advisories.ignore \
+  "$(composer show -N | php -r 'echo json_encode(file("php://stdin", FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES));')"
 
 step "Require angry-bearded (README instructions)"
 # shellcheck disable=SC2086
