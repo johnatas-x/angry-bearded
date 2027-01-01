@@ -6,7 +6,6 @@
 # Env:
 #   DRUSH       Drush constraint to install (optional, e.g. "^13").
 #   EXTRA_REQS  Extra dev requirements, as documented in README.md.
-#   COMPOSER_NO_SECURITY_BLOCKING  Set for EOL Drupal minors: installs and ignores their advisories.
 set -euo pipefail
 
 DRUPAL=${1:?Usage: $0 <drupal-constraint> [work-dir]}
@@ -61,22 +60,17 @@ cat > composer.json <<JSON
 }
 JSON
 case "$DRUPAL" in *@*) composer config minimum-stability "${DRUPAL#*@}" ;; esac
-composer require -n --no-progress composer/installers \
+# Drupal core is only a test fixture: install it despite its advisories, then ignore them (blocking and
+# securitychecker) for every package installed here. angry-bearded's own dependencies stay checked.
+COMPOSER_NO_SECURITY_BLOCKING=1 composer require -n --no-progress composer/installers \
   "drupal/core-composer-scaffold:${DRUPAL%@*}" "drupal/core-recommended:${DRUPAL%@*}" \
   ${DRUSH:+"drush/drush:$DRUSH"}
+composer config --json policy.advisories.ignore \
+  "$(composer show -N | php -r 'echo json_encode(file("php://stdin", FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES));')"
 
 step "Require angry-bearded (README instructions)"
 # shellcheck disable=SC2086
 composer require -n --no-progress --dev -W johnatas-x/angry-bearded:99.0.0 $EXTRA_REQS
-if [ -n "${COMPOSER_NO_SECURITY_BLOCKING:-}" ]; then
-  # EOL Drupal minor (no secure release): ignore its known advisories, or securitychecker fails on clean code.
-  ids=$(composer audit -n --locked --format=json | php -r '
-    foreach (json_decode(stream_get_contents(STDIN), true)["advisories"] ?? [] as $list) {
-      foreach ($list as $advisory) { echo $advisory["advisoryId"], " "; }
-    }') || true
-  # shellcheck disable=SC2086
-  [ -z "$ids" ] || composer config audit.ignore --json "[\"$(echo $ids | sed 's/ /","/g')\"]"
-fi
 composer normalize -n
 composer show | grep -E '^(drupal/core |drupal/coder|phpstan/phpstan |phpro/grumphp|squizlabs|symfony/console|phpcompatibility)' || true
 

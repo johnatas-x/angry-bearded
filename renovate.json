@@ -33,6 +33,13 @@
       ]
     },
     {
+      "groupName": "Mago",
+      "matchPackageNames": [
+        "carthage-software/mago",
+        "drupal/mago"
+      ]
+    },
+    {
       "groupName": "GitHub Actions",
       "matchManagers": [
         "github-actions"
