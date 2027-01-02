@@ -44,7 +44,7 @@
     "povils/phpmnd": "3.6.2",
     "shipmonk/dead-code-detector": "1.6.1",
     "slevomat/coding-standard": "8.32.1",
-    "squizlabs/php_codesniffer": "4.0.4",
+    "squizlabs/php_codesniffer": "4.0.5",
     "vincentlanglet/twig-cs-fixer": "4.2.1"
   },
   "require-dev": {
